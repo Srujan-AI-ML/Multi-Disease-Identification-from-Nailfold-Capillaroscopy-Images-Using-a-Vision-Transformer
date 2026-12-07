@@ -71,7 +71,7 @@ Data is sourced from `HanaNguyen/Capillary-Dataset` across **4 diagnostic classe
 
 ---
 
-## Visual Results
+##  Visual Results
 
 ### Training Convergence, Confusion Matrix & One-vs-Rest ROC
 ![Training Curves, Confusion Matrix, and OvR ROC Overview](figures/training_curves_cm_roc_overview.jpg)
