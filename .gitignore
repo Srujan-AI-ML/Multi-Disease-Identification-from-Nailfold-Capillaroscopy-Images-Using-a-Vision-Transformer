@@ -1,22 +1,13 @@
-# Datasets & archives
 Capillary_Data/
-data/
 *.zip
 *.npz
-
-# Model weights & checkpoints
 *.pth
 *.pt
 *.safetensors
-
-# Python & Jupyter caches
+*.docx
+*.pdf
+*.tex
 __pycache__/
-*.py[cod]
 .ipynb_checkpoints/
-
-# Environment & OS files
 .env
-.venv/
-venv/
 .DS_Store
-Thumbs.db
