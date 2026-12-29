@@ -1,6 +1,6 @@
 # ==============================================================================
 # CANONICAL VERIFICATION PIPELINE -- COMPACT CONVEX-FiLM HYBRID (33,121 PARAMS)
-# Matches all manuscript equations (Eqs. 1-25), Tables 1-9, Figs. 1-5, and audits.
+# Matches all manuscript equations (Eqs. 1-25), Tables 1-11, Figs. 1-5, and audits.
 # ==============================================================================
 import os, re, copy, random, hashlib
 from collections import defaultdict
@@ -448,7 +448,7 @@ class NaiveMLPBaseline(nn.Module):
 # ---------------- 5. Stage 2 Trainers (Conventional Clean Baselines + Strictly Matched +DN/NoDN) ----------------
 def train_orig_baseline(model, Xtr, ytr, Xva, yva, cls_w_inv, use_ema=True, seed=SEED):
     """
-    Conventional clean-baseline recipe used for Table 3 & Table 8 Models 5-7 (Stream B, Stream A, Naive MLP):
+    Conventional clean-baseline recipe used for Table 5 & Table 10 Models 5-7 (Stream B, Stream A, Naive MLP):
     AdamW (lr=7e-4, wd=3e-2), CosineAnnealingLR (T_max=55), inv-sqrt class weights, label_smoothing=0.03, no MixUp/noise.
     """
     torch.manual_seed(seed); np.random.seed(seed)
@@ -488,7 +488,7 @@ def train_matched_fixed(model, Xtr, ytr, Xva, yva, cls_w, vis_slice_dim=1152,
                         dual_noise=True, clean_noise_std=0.12, use_mixup=True, use_ema=True,
                         max_epochs=50, warmup_ep=8, base_lr=2.2e-4, wd=0.10, ls=0.06, seed=SEED):
     """
-    Strictly matched Stage 2 trainer used for Tables 5a-b, 6, and 7:
+    Strictly matched Stage 2 trainer used for Tables 7a-b, 8, and 9:
       - +DN  : clean_noise_std=0.12 (0.048 morph) + dual_noise=True (sigma_dn ~ U[0.30, 1.15], lambda_n=0.30)
                applied identically externally across CompactConvexFiLMHybrid, NaiveMLPBaseline, UnimodalCosineHead,
                and all internal component ablation variants.
